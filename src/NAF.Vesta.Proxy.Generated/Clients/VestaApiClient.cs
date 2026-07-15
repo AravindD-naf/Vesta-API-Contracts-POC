@@ -1558,9 +1558,9 @@ public partial interface IVestaApiClient
         /// </remarks>
         /// <param name="loanId">The ID of the loan to create a request for.</param>
         /// <param name="request">The request object containing the fields indicating provider to use and additional documents to attach.</param>
-        /// <returns>Schedule signings succeeded. Returns any non-fatal warnings (e.g. the signing was created but the appointment or documents could not be completed).</returns>
+        /// <returns>Schedule signings succeeded</returns>
         /// <exception cref="ApiException">A server side error occurred.</exception>
-        System.Threading.Tasks.Task<ClosingSchedulingScheduleSigningResponse> ScheduleSigningsAsync(System.Guid loanId, ClosingSchedulingScheduleSigningRequest request);
+        System.Threading.Tasks.Task ScheduleSigningsAsync(System.Guid loanId, ClosingSchedulingScheduleSigningRequest request);
 
         /// <param name="cancellationToken">A cancellation token that can be used by other objects or threads to receive notice of cancellation.</param>
         /// <summary>
@@ -1571,9 +1571,9 @@ public partial interface IVestaApiClient
         /// </remarks>
         /// <param name="loanId">The ID of the loan to create a request for.</param>
         /// <param name="request">The request object containing the fields indicating provider to use and additional documents to attach.</param>
-        /// <returns>Schedule signings succeeded. Returns any non-fatal warnings (e.g. the signing was created but the appointment or documents could not be completed).</returns>
+        /// <returns>Schedule signings succeeded</returns>
         /// <exception cref="ApiException">A server side error occurred.</exception>
-        System.Threading.Tasks.Task<ClosingSchedulingScheduleSigningResponse> ScheduleSigningsAsync(System.Guid loanId, ClosingSchedulingScheduleSigningRequest request, System.Threading.CancellationToken cancellationToken);
+        System.Threading.Tasks.Task ScheduleSigningsAsync(System.Guid loanId, ClosingSchedulingScheduleSigningRequest request, System.Threading.CancellationToken cancellationToken);
 
         /// <summary>
         /// /loans/{loanId}/collateral-data-portal/property-valuations/{propertyValuationId}/retrieve-findings
@@ -3258,33 +3258,6 @@ public partial interface IVestaApiClient
         System.Threading.Tasks.Task CancelDispositionRequestAsync(System.Guid loanId, System.Guid dispositionRequestId, CancelDispositionRequest request, System.Threading.CancellationToken cancellationToken);
 
         /// <summary>
-        /// /loans/{loanId}/disposition-requests/{dispositionRequestId}/status
-        /// </summary>
-        /// <remarks>
-        /// Updates the status of a disposition request (accept or reject).
-        /// </remarks>
-        /// <param name="loanId">The ID of the loan the disposition request belongs to.</param>
-        /// <param name="dispositionRequestId">The ID of the disposition request to update.</param>
-        /// <param name="request">The request object containing status (Accepted or Rejected), requester user ID, and optional HMDA disposition date.</param>
-        /// <returns>The disposition request status was updated.</returns>
-        /// <exception cref="ApiException">A server side error occurred.</exception>
-        System.Threading.Tasks.Task UpdateDispositionRequestStatusAsync(System.Guid loanId, System.Guid dispositionRequestId, UpdateDispositionRequestStatus request);
-
-        /// <param name="cancellationToken">A cancellation token that can be used by other objects or threads to receive notice of cancellation.</param>
-        /// <summary>
-        /// /loans/{loanId}/disposition-requests/{dispositionRequestId}/status
-        /// </summary>
-        /// <remarks>
-        /// Updates the status of a disposition request (accept or reject).
-        /// </remarks>
-        /// <param name="loanId">The ID of the loan the disposition request belongs to.</param>
-        /// <param name="dispositionRequestId">The ID of the disposition request to update.</param>
-        /// <param name="request">The request object containing status (Accepted or Rejected), requester user ID, and optional HMDA disposition date.</param>
-        /// <returns>The disposition request status was updated.</returns>
-        /// <exception cref="ApiException">A server side error occurred.</exception>
-        System.Threading.Tasks.Task UpdateDispositionRequestStatusAsync(System.Guid loanId, System.Guid dispositionRequestId, UpdateDispositionRequestStatus request, System.Threading.CancellationToken cancellationToken);
-
-        /// <summary>
         /// /loans/{loanId}/expense-estimation/apply
         /// </summary>
         /// <remarks>
@@ -3924,7 +3897,7 @@ public partial interface IVestaApiClient
         /// Uploads a document with files. The Content-Type must be multipart/form-data.
         /// <br/>The first part of the request should be JSON document metadata, containing the DocumentUploadMetadata type (see types section below).
         /// <br/>Remaining parts should be files, with Content-Type set. Only PDFs, PNGs, and JPEGs are supported.
-        /// <br/>The maximum size of all files and metadata is 200MB.
+        /// <br/>The maximum size of all files and metadata is 100MB.
         /// <br/>Note: while the schema indicates that request parts can be sent in any order, the document metadata must be sent first.
         /// </remarks>
         /// <param name="body">The first section must be JSON containing the DocumentUploadMetadata type (see types section below).</param>
@@ -3941,7 +3914,7 @@ public partial interface IVestaApiClient
         /// Uploads a document with files. The Content-Type must be multipart/form-data.
         /// <br/>The first part of the request should be JSON document metadata, containing the DocumentUploadMetadata type (see types section below).
         /// <br/>Remaining parts should be files, with Content-Type set. Only PDFs, PNGs, and JPEGs are supported.
-        /// <br/>The maximum size of all files and metadata is 200MB.
+        /// <br/>The maximum size of all files and metadata is 100MB.
         /// <br/>Note: while the schema indicates that request parts can be sent in any order, the document metadata must be sent first.
         /// </remarks>
         /// <param name="body">The first section must be JSON containing the DocumentUploadMetadata type (see types section below).</param>
@@ -5362,10 +5335,9 @@ public partial interface IVestaApiClient
         /// </summary>
         /// <remarks>
         /// Adds a new Note to the loan. Can be attached to a task or document.
-        /// <br/>Starting in 26.3, the response includes the created note ID.
         /// </remarks>
         /// <exception cref="ApiException">A server side error occurred.</exception>
-        System.Threading.Tasks.Task<System.Guid> CreateNoteAsync(System.Guid loanId, PostNoteInput body);
+        System.Threading.Tasks.Task CreateNoteAsync(System.Guid loanId, PostNoteInput body);
 
         /// <param name="cancellationToken">A cancellation token that can be used by other objects or threads to receive notice of cancellation.</param>
         /// <summary>
@@ -5373,10 +5345,9 @@ public partial interface IVestaApiClient
         /// </summary>
         /// <remarks>
         /// Adds a new Note to the loan. Can be attached to a task or document.
-        /// <br/>Starting in 26.3, the response includes the created note ID.
         /// </remarks>
         /// <exception cref="ApiException">A server side error occurred.</exception>
-        System.Threading.Tasks.Task<System.Guid> CreateNoteAsync(System.Guid loanId, PostNoteInput body, System.Threading.CancellationToken cancellationToken);
+        System.Threading.Tasks.Task CreateNoteAsync(System.Guid loanId, PostNoteInput body, System.Threading.CancellationToken cancellationToken);
 
         /// <summary>
         /// /loans/{loanId}/notes
@@ -7470,7 +7441,7 @@ public partial interface IVestaApiClient
         /// <param name="email">If set, returns users with provided email.</param>
         /// <returns>Returns the list of User objects, or an empty list if none are found.</returns>
         /// <exception cref="ApiException">A server side error occurred.</exception>
-        System.Threading.Tasks.Task<System.Collections.Generic.ICollection<User>> GetUsersAsync(string? email);
+        System.Threading.Tasks.Task<System.Collections.Generic.ICollection<UserWithPipelineViews>> GetUsersAsync(string? email);
 
         /// <param name="cancellationToken">A cancellation token that can be used by other objects or threads to receive notice of cancellation.</param>
         /// <summary>
@@ -7482,7 +7453,7 @@ public partial interface IVestaApiClient
         /// <param name="email">If set, returns users with provided email.</param>
         /// <returns>Returns the list of User objects, or an empty list if none are found.</returns>
         /// <exception cref="ApiException">A server side error occurred.</exception>
-        System.Threading.Tasks.Task<System.Collections.Generic.ICollection<User>> GetUsersAsync(string? email, System.Threading.CancellationToken cancellationToken);
+        System.Threading.Tasks.Task<System.Collections.Generic.ICollection<UserWithPipelineViews>> GetUsersAsync(string? email, System.Threading.CancellationToken cancellationToken);
 
         /// <summary>
         /// /users
@@ -14686,9 +14657,9 @@ public partial interface IVestaApiClient
         /// </remarks>
         /// <param name="loanId">The ID of the loan to create a request for.</param>
         /// <param name="request">The request object containing the fields indicating provider to use and additional documents to attach.</param>
-        /// <returns>Schedule signings succeeded. Returns any non-fatal warnings (e.g. the signing was created but the appointment or documents could not be completed).</returns>
+        /// <returns>Schedule signings succeeded</returns>
         /// <exception cref="ApiException">A server side error occurred.</exception>
-        public virtual System.Threading.Tasks.Task<ClosingSchedulingScheduleSigningResponse> ScheduleSigningsAsync(System.Guid loanId, ClosingSchedulingScheduleSigningRequest request)
+        public virtual System.Threading.Tasks.Task ScheduleSigningsAsync(System.Guid loanId, ClosingSchedulingScheduleSigningRequest request)
         {
             return ScheduleSigningsAsync(loanId, request, System.Threading.CancellationToken.None);
         }
@@ -14702,9 +14673,9 @@ public partial interface IVestaApiClient
         /// </remarks>
         /// <param name="loanId">The ID of the loan to create a request for.</param>
         /// <param name="request">The request object containing the fields indicating provider to use and additional documents to attach.</param>
-        /// <returns>Schedule signings succeeded. Returns any non-fatal warnings (e.g. the signing was created but the appointment or documents could not be completed).</returns>
+        /// <returns>Schedule signings succeeded</returns>
         /// <exception cref="ApiException">A server side error occurred.</exception>
-        public virtual async System.Threading.Tasks.Task<ClosingSchedulingScheduleSigningResponse> ScheduleSigningsAsync(System.Guid loanId, ClosingSchedulingScheduleSigningRequest request, System.Threading.CancellationToken cancellationToken)
+        public virtual async System.Threading.Tasks.Task ScheduleSigningsAsync(System.Guid loanId, ClosingSchedulingScheduleSigningRequest request, System.Threading.CancellationToken cancellationToken)
         {
             if (loanId == null)
                 throw new System.ArgumentNullException("loanId");
@@ -14723,7 +14694,6 @@ public partial interface IVestaApiClient
                     content_.Headers.ContentType = System.Net.Http.Headers.MediaTypeHeaderValue.Parse("application/json");
                     request_.Content = content_;
                     request_.Method = new System.Net.Http.HttpMethod("POST");
-                    request_.Headers.Accept.Add(System.Net.Http.Headers.MediaTypeWithQualityHeaderValue.Parse("application/json"));
 
                     var urlBuilder_ = new System.Text.StringBuilder();
                 
@@ -14755,14 +14725,9 @@ public partial interface IVestaApiClient
                         ProcessResponse(client_, response_);
 
                         var status_ = (int)response_.StatusCode;
-                        if (status_ == 200)
+                        if (status_ == 204)
                         {
-                            var objectResponse_ = await ReadObjectResponseAsync<ClosingSchedulingScheduleSigningResponse>(response_, headers_, cancellationToken).ConfigureAwait(false);
-                            if (objectResponse_.Object == null)
-                            {
-                                throw new ApiException("Response was null which was not expected.", status_, objectResponse_.Text, headers_, null);
-                            }
-                            return objectResponse_.Object;
+                            return;
                         }
                         else
                         if (status_ == 400)
@@ -22608,125 +22573,6 @@ public partial interface IVestaApiClient
         }
 
         /// <summary>
-        /// /loans/{loanId}/disposition-requests/{dispositionRequestId}/status
-        /// </summary>
-        /// <remarks>
-        /// Updates the status of a disposition request (accept or reject).
-        /// </remarks>
-        /// <param name="loanId">The ID of the loan the disposition request belongs to.</param>
-        /// <param name="dispositionRequestId">The ID of the disposition request to update.</param>
-        /// <param name="request">The request object containing status (Accepted or Rejected), requester user ID, and optional HMDA disposition date.</param>
-        /// <returns>The disposition request status was updated.</returns>
-        /// <exception cref="ApiException">A server side error occurred.</exception>
-        public virtual System.Threading.Tasks.Task UpdateDispositionRequestStatusAsync(System.Guid loanId, System.Guid dispositionRequestId, UpdateDispositionRequestStatus request)
-        {
-            return UpdateDispositionRequestStatusAsync(loanId, dispositionRequestId, request, System.Threading.CancellationToken.None);
-        }
-
-        /// <param name="cancellationToken">A cancellation token that can be used by other objects or threads to receive notice of cancellation.</param>
-        /// <summary>
-        /// /loans/{loanId}/disposition-requests/{dispositionRequestId}/status
-        /// </summary>
-        /// <remarks>
-        /// Updates the status of a disposition request (accept or reject).
-        /// </remarks>
-        /// <param name="loanId">The ID of the loan the disposition request belongs to.</param>
-        /// <param name="dispositionRequestId">The ID of the disposition request to update.</param>
-        /// <param name="request">The request object containing status (Accepted or Rejected), requester user ID, and optional HMDA disposition date.</param>
-        /// <returns>The disposition request status was updated.</returns>
-        /// <exception cref="ApiException">A server side error occurred.</exception>
-        public virtual async System.Threading.Tasks.Task UpdateDispositionRequestStatusAsync(System.Guid loanId, System.Guid dispositionRequestId, UpdateDispositionRequestStatus request, System.Threading.CancellationToken cancellationToken)
-        {
-            if (loanId == null)
-                throw new System.ArgumentNullException("loanId");
-
-            if (dispositionRequestId == null)
-                throw new System.ArgumentNullException("dispositionRequestId");
-
-            if (request == null)
-                throw new System.ArgumentNullException("request");
-
-            var client_ = _httpClient;
-            var disposeClient_ = false;
-            try
-            {
-                using (var request_ = new System.Net.Http.HttpRequestMessage())
-                {
-                    var json_ = System.Text.Json.JsonSerializer.SerializeToUtf8Bytes(request, JsonSerializerSettings);
-                    var content_ = new System.Net.Http.ByteArrayContent(json_);
-                    content_.Headers.ContentType = System.Net.Http.Headers.MediaTypeHeaderValue.Parse("application/json");
-                    request_.Content = content_;
-                    request_.Method = new System.Net.Http.HttpMethod("POST");
-
-                    var urlBuilder_ = new System.Text.StringBuilder();
-                
-                    // Operation Path: "loans/{loanId}/disposition-requests/{dispositionRequestId}/status"
-                    urlBuilder_.Append("loans/");
-                    urlBuilder_.Append(System.Uri.EscapeDataString(ConvertToString(loanId, System.Globalization.CultureInfo.InvariantCulture)));
-                    urlBuilder_.Append("/disposition-requests/");
-                    urlBuilder_.Append(System.Uri.EscapeDataString(ConvertToString(dispositionRequestId, System.Globalization.CultureInfo.InvariantCulture)));
-                    urlBuilder_.Append("/status");
-
-                    PrepareRequest(client_, request_, urlBuilder_);
-
-                    var url_ = urlBuilder_.ToString();
-                    request_.RequestUri = new System.Uri(url_, System.UriKind.RelativeOrAbsolute);
-
-                    PrepareRequest(client_, request_, url_);
-
-                    var response_ = await client_.SendAsync(request_, System.Net.Http.HttpCompletionOption.ResponseHeadersRead, cancellationToken).ConfigureAwait(false);
-                    var disposeResponse_ = true;
-                    try
-                    {
-                        var headers_ = new System.Collections.Generic.Dictionary<string, System.Collections.Generic.IEnumerable<string>>();
-                        foreach (var item_ in response_.Headers)
-                            headers_[item_.Key] = item_.Value;
-                        if (response_.Content != null && response_.Content.Headers != null)
-                        {
-                            foreach (var item_ in response_.Content.Headers)
-                                headers_[item_.Key] = item_.Value;
-                        }
-
-                        ProcessResponse(client_, response_);
-
-                        var status_ = (int)response_.StatusCode;
-                        if (status_ == 204)
-                        {
-                            return;
-                        }
-                        else
-                        if (status_ == 400)
-                        {
-                            string responseText_ = ( response_.Content == null ) ? string.Empty : await ReadAsStringAsync(response_.Content, cancellationToken).ConfigureAwait(false);
-                            throw new ApiException("The request was invalid or the disposition request is not pending.", status_, responseText_, headers_, null);
-                        }
-                        else
-                        if (status_ == 404)
-                        {
-                            string responseText_ = ( response_.Content == null ) ? string.Empty : await ReadAsStringAsync(response_.Content, cancellationToken).ConfigureAwait(false);
-                            throw new ApiException("The loan, disposition request, or user does not exist.", status_, responseText_, headers_, null);
-                        }
-                        else
-                        {
-                            var responseData_ = response_.Content == null ? null : await ReadAsStringAsync(response_.Content, cancellationToken).ConfigureAwait(false);
-                            throw new ApiException("The HTTP status code of the response was not expected (" + status_ + ").", status_, responseData_, headers_, null);
-                        }
-                    }
-                    finally
-                    {
-                        if (disposeResponse_)
-                            response_.Dispose();
-                    }
-                }
-            }
-            finally
-            {
-                if (disposeClient_)
-                    client_.Dispose();
-            }
-        }
-
-        /// <summary>
         /// /loans/{loanId}/expense-estimation/apply
         /// </summary>
         /// <remarks>
@@ -25643,7 +25489,7 @@ public partial interface IVestaApiClient
         /// Uploads a document with files. The Content-Type must be multipart/form-data.
         /// <br/>The first part of the request should be JSON document metadata, containing the DocumentUploadMetadata type (see types section below).
         /// <br/>Remaining parts should be files, with Content-Type set. Only PDFs, PNGs, and JPEGs are supported.
-        /// <br/>The maximum size of all files and metadata is 200MB.
+        /// <br/>The maximum size of all files and metadata is 100MB.
         /// <br/>Note: while the schema indicates that request parts can be sent in any order, the document metadata must be sent first.
         /// </remarks>
         /// <param name="body">The first section must be JSON containing the DocumentUploadMetadata type (see types section below).</param>
@@ -25663,7 +25509,7 @@ public partial interface IVestaApiClient
         /// Uploads a document with files. The Content-Type must be multipart/form-data.
         /// <br/>The first part of the request should be JSON document metadata, containing the DocumentUploadMetadata type (see types section below).
         /// <br/>Remaining parts should be files, with Content-Type set. Only PDFs, PNGs, and JPEGs are supported.
-        /// <br/>The maximum size of all files and metadata is 200MB.
+        /// <br/>The maximum size of all files and metadata is 100MB.
         /// <br/>Note: while the schema indicates that request parts can be sent in any order, the document metadata must be sent first.
         /// </remarks>
         /// <param name="body">The first section must be JSON containing the DocumentUploadMetadata type (see types section below).</param>
@@ -32450,10 +32296,9 @@ public partial interface IVestaApiClient
         /// </summary>
         /// <remarks>
         /// Adds a new Note to the loan. Can be attached to a task or document.
-        /// <br/>Starting in 26.3, the response includes the created note ID.
         /// </remarks>
         /// <exception cref="ApiException">A server side error occurred.</exception>
-        public virtual System.Threading.Tasks.Task<System.Guid> CreateNoteAsync(System.Guid loanId, PostNoteInput body)
+        public virtual System.Threading.Tasks.Task CreateNoteAsync(System.Guid loanId, PostNoteInput body)
         {
             return CreateNoteAsync(loanId, body, System.Threading.CancellationToken.None);
         }
@@ -32464,10 +32309,9 @@ public partial interface IVestaApiClient
         /// </summary>
         /// <remarks>
         /// Adds a new Note to the loan. Can be attached to a task or document.
-        /// <br/>Starting in 26.3, the response includes the created note ID.
         /// </remarks>
         /// <exception cref="ApiException">A server side error occurred.</exception>
-        public virtual async System.Threading.Tasks.Task<System.Guid> CreateNoteAsync(System.Guid loanId, PostNoteInput body, System.Threading.CancellationToken cancellationToken)
+        public virtual async System.Threading.Tasks.Task CreateNoteAsync(System.Guid loanId, PostNoteInput body, System.Threading.CancellationToken cancellationToken)
         {
             if (loanId == null)
                 throw new System.ArgumentNullException("loanId");
@@ -32486,7 +32330,6 @@ public partial interface IVestaApiClient
                     content_.Headers.ContentType = System.Net.Http.Headers.MediaTypeHeaderValue.Parse("application/json");
                     request_.Content = content_;
                     request_.Method = new System.Net.Http.HttpMethod("POST");
-                    request_.Headers.Accept.Add(System.Net.Http.Headers.MediaTypeWithQualityHeaderValue.Parse("application/json"));
 
                     var urlBuilder_ = new System.Text.StringBuilder();
                 
@@ -32518,14 +32361,9 @@ public partial interface IVestaApiClient
                         ProcessResponse(client_, response_);
 
                         var status_ = (int)response_.StatusCode;
-                        if (status_ == 200)
+                        if (status_ == 204)
                         {
-                            var objectResponse_ = await ReadObjectResponseAsync<System.Guid>(response_, headers_, cancellationToken).ConfigureAwait(false);
-                            if (objectResponse_.Object == null)
-                            {
-                                throw new ApiException("Response was null which was not expected.", status_, objectResponse_.Text, headers_, null);
-                            }
-                            return objectResponse_.Object;
+                            return;
                         }
                         else
                         if (status_ == 400)
@@ -42222,7 +42060,7 @@ public partial interface IVestaApiClient
         /// <param name="email">If set, returns users with provided email.</param>
         /// <returns>Returns the list of User objects, or an empty list if none are found.</returns>
         /// <exception cref="ApiException">A server side error occurred.</exception>
-        public virtual System.Threading.Tasks.Task<System.Collections.Generic.ICollection<User>> GetUsersAsync(string? email)
+        public virtual System.Threading.Tasks.Task<System.Collections.Generic.ICollection<UserWithPipelineViews>> GetUsersAsync(string? email)
         {
             return GetUsersAsync(email, System.Threading.CancellationToken.None);
         }
@@ -42237,7 +42075,7 @@ public partial interface IVestaApiClient
         /// <param name="email">If set, returns users with provided email.</param>
         /// <returns>Returns the list of User objects, or an empty list if none are found.</returns>
         /// <exception cref="ApiException">A server side error occurred.</exception>
-        public virtual async System.Threading.Tasks.Task<System.Collections.Generic.ICollection<User>> GetUsersAsync(string? email, System.Threading.CancellationToken cancellationToken)
+        public virtual async System.Threading.Tasks.Task<System.Collections.Generic.ICollection<UserWithPipelineViews>> GetUsersAsync(string? email, System.Threading.CancellationToken cancellationToken)
         {
             var client_ = _httpClient;
             var disposeClient_ = false;
@@ -42284,7 +42122,7 @@ public partial interface IVestaApiClient
                         var status_ = (int)response_.StatusCode;
                         if (status_ == 200)
                         {
-                            var objectResponse_ = await ReadObjectResponseAsync<System.Collections.Generic.ICollection<User>>(response_, headers_, cancellationToken).ConfigureAwait(false);
+                            var objectResponse_ = await ReadObjectResponseAsync<System.Collections.Generic.ICollection<UserWithPipelineViews>>(response_, headers_, cancellationToken).ConfigureAwait(false);
                             if (objectResponse_.Object == null)
                             {
                                 throw new ApiException("Response was null which was not expected.", status_, objectResponse_.Text, headers_, null);

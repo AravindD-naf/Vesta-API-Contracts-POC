@@ -132,8 +132,4 @@ namespace NAF.Vesta.Proxy.Generated.Models;
         [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<SigningStatus>))]
         public SigningStatus? Status { get; set; } = default!;
 
-        [System.Text.Json.Serialization.JsonPropertyName("warnings")]
-        [global::NAF.Vesta.Proxy.Generated.GraphQL.GraphQLIgnoreInput]
-        public System.Collections.Generic.ICollection<SigningEventWarning>? Warnings { get; set; } = default!;
-
     }

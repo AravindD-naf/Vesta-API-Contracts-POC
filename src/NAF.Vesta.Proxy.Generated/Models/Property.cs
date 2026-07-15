@@ -267,28 +267,6 @@ namespace NAF.Vesta.Proxy.Generated.Models;
         [global::NAF.Vesta.Proxy.Generated.GraphQL.GraphQLIgnoreInput]
         public decimal? FannieMaeTractAreaMedianIncomeAmount { get; set; } = default!;
 
-        /// <summary>
-        /// The subject property's tract-level area median income
-        /// </summary>
-        [System.Text.Json.Serialization.JsonPropertyName("ffiecTractAreaMedianIncomeAmount")]
-        [global::NAF.Vesta.Proxy.Generated.GraphQL.GraphQLIgnoreInput]
-        public decimal? FfiecTractAreaMedianIncomeAmount { get; set; } = default!;
-
-        /// <summary>
-        /// The subject property's tract-level income category as defined by FFIEC
-        /// </summary>
-        [System.Text.Json.Serialization.JsonPropertyName("ffiecTractIncomeLevel")]
-        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<FFIECTractIncomeLevel>))]
-        [global::NAF.Vesta.Proxy.Generated.GraphQL.GraphQLIgnoreInput]
-        public FFIECTractIncomeLevel? FfiecTractIncomeLevel { get; set; } = default!;
-
-        /// <summary>
-        /// The subject property's tract-level area median income as a percentage of the subject property's MSA/MD-level area median income
-        /// </summary>
-        [System.Text.Json.Serialization.JsonPropertyName("ffiecTractIncomePercentage")]
-        [global::NAF.Vesta.Proxy.Generated.GraphQL.GraphQLIgnoreInput]
-        public decimal? FfiecTractIncomePercentage { get; set; } = default!;
-
         [System.Text.Json.Serialization.JsonPropertyName("fhaSecondaryResidenceIndicator")]
         public bool? FhaSecondaryResidenceIndicator { get; set; } = default!;
 
@@ -578,9 +556,6 @@ namespace NAF.Vesta.Proxy.Generated.Models;
         [System.Text.Json.Serialization.JsonPropertyName("nfipMapPanelDate")]
         [System.Text.Json.Serialization.JsonConverter(typeof(DateFormatConverter))]
         public System.DateTimeOffset? NfipMapPanelDate { get; set; } = default!;
-
-        [System.Text.Json.Serialization.JsonPropertyName("nfipMapPanelIdentifier")]
-        public string? NfipMapPanelIdentifier { get; set; } = default!;
 
         [System.Text.Json.Serialization.JsonPropertyName("nfipMapPanelNumber")]
         public string? NfipMapPanelNumber { get; set; } = default!;
@@ -916,13 +891,6 @@ namespace NAF.Vesta.Proxy.Generated.Models;
 
         [System.Text.Json.Serialization.JsonPropertyName("townPropertyTaxHistory")]
         public PropertyTaxPaymentHistory? TownPropertyTaxHistory { get; set; } = default!;
-
-        /// <summary>
-        /// The percentage of the subject property tract's total population that does not identify as non-Hispanic or Latino white alone.
-        /// </summary>
-        [System.Text.Json.Serialization.JsonPropertyName("tractMinorityPercentage")]
-        [global::NAF.Vesta.Proxy.Generated.GraphQL.GraphQLIgnoreInput]
-        public decimal? TractMinorityPercentage { get; set; } = default!;
 
         [System.Text.Json.Serialization.JsonPropertyName("vaAppraisalAdjustedIndicator")]
         public bool? VaAppraisalAdjustedIndicator { get; set; } = default!;

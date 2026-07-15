@@ -44,10 +44,6 @@ namespace NAF.Vesta.Proxy.Generated.Models;
         [global::NAF.Vesta.Proxy.Generated.GraphQL.GraphQLIgnoreInput]
         public long? LoanNumber { get; set; } = default!;
 
-        [System.Text.Json.Serialization.JsonPropertyName("warnings")]
-        [global::NAF.Vesta.Proxy.Generated.GraphQL.GraphQLIgnoreInput]
-        public System.Collections.Generic.ICollection<string>? Warnings { get; set; } = default!;
-
 
         [System.Text.Json.Serialization.JsonIgnore]
         [global::NAF.Vesta.Proxy.Generated.GraphQL.GraphQLIgnoreOutput]

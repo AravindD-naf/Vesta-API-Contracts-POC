@@ -1702,30 +1702,6 @@ namespace NAF.Vesta.Proxy.Generated.Models;
         public decimal? FundingDisbursementAmountEstimate { get; set; } = default!;
 
         /// <summary>
-        /// The address of the intermediary bank that will route the lender wire transfer
-        /// </summary>
-        [System.Text.Json.Serialization.JsonPropertyName("fundingIntermediaryBankAddress")]
-        public Address? FundingIntermediaryBankAddress { get; set; } = default!;
-
-        /// <summary>
-        /// The name of the intermediary bank that will route the lender wire transfer
-        /// </summary>
-        [System.Text.Json.Serialization.JsonPropertyName("fundingIntermediaryBankName")]
-        public string? FundingIntermediaryBankName { get; set; } = default!;
-
-        /// <summary>
-        /// The routing number of the intermediary bank that will route the lender wire transfer
-        /// </summary>
-        [System.Text.Json.Serialization.JsonPropertyName("fundingIntermediaryBankRoutingNumber")]
-        public string? FundingIntermediaryBankRoutingNumber { get; set; } = default!;
-
-        /// <summary>
-        /// Message included with the wire transfer to the beneficiary
-        /// </summary>
-        [System.Text.Json.Serialization.JsonPropertyName("fundingMessageToBeneficiary")]
-        public string? FundingMessageToBeneficiary { get; set; } = default!;
-
-        /// <summary>
         /// Indicates whether the loan is funded on the closing date (wet) or if there is a delay in funding post-closing (dry)
         /// </summary>
         [System.Text.Json.Serialization.JsonPropertyName("fundingType")]
