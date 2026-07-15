@@ -1,0 +1,159 @@
+{
+  "openapi": "3.0.0",
+  "info": {
+    "title": "Vesta Codegen Test API",
+    "version": "1.0"
+  },
+  "paths": {
+    "/loans/{loanId}": {
+      "get": {
+        "operationId": "GetLoan",
+        "parameters": [
+          {
+            "name": "loanId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "X-Api-Version",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": ["26.3"]
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Loan found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Loan"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/borrowers/{borrowerId}": {
+      "get": {
+        "operationId": "GetBorrower",
+        "parameters": [
+          {
+            "name": "borrowerId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Borrower found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Borrower"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/ping": {
+      "get": {
+        "operationId": "Ping",
+        "responses": {
+          "200": {
+            "description": "Pong",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PingResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "Loan": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "loanNumber": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "borrowers": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Borrower"
+            }
+          },
+          "gadget": {
+            "$ref": "#/components/schemas/Gadget"
+          },
+          "customFields": {
+            "type": "object",
+            "additionalProperties": true
+          }
+        }
+      },
+      "Borrower": {
+        "type": "object",
+        "properties": {
+          "firstName": {
+            "type": "string"
+          },
+          "lastName": {
+            "type": "string"
+          },
+          "widget": {
+            "$ref": "#/components/schemas/Widget"
+          }
+        }
+      },
+      "Gadget": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          }
+        }
+      },
+      "Widget": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "string"
+          }
+        }
+      },
+      "PingResponse": {
+        "type": "object",
+        "properties": {
+          "message": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,65 @@
+## Build
+[Bb]in/
+[Oo]bj/
+[Ll]og/
+[Ll]ogs/
+[Tt]est[Rr]esults/
+*.VisualState.xml
+TestResult.xml
+*.trx
+*.coverage
+*.coveragexml
+
+## IDE / editor
+.vs/
+.idea/
+*.user
+*.userosscache
+*.suo
+*.sln.docstates
+*.DotSettings.user
+
+## NuGet
+*.nupkg
+*.snupkg
+**/[Pp]ackages/*
+!**/[Pp]ackages/build/
+project.lock.json
+project.fragment.lock.json
+artifacts/
+
+## .NET
+*.dll
+*.exe
+*.pdb
+*.cache
+*.log
+*.dswa.cache.json
+*.dotnetUserLevelCache
+
+## ASP.NET / user secrets
+**/Properties/launchSettings.json.user
+
+## Secrets and local config (never commit)
+.env
+.env.*
+!.env.example
+**/appsettings.Development.json
+**/appsettings.Local.json
+**/appsettings.*.local.json
+**/secrets.json
+**/*secrets*.json
+**/appsettings.*.json
+!**/appsettings.json
+!**/appsettings.Example.json
+
+## Codegen output (legacy CLI scratch folder only)
+src/NAF.Vesta.Proxy.Codegen/Generated/
+
+## OS
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+## Cursor / local tooling
+.cursor/plans/

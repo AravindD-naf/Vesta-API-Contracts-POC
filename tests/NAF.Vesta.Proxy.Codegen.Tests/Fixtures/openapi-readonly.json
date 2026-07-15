@@ -1,0 +1,68 @@
+{
+  "openapi": "3.0.0",
+  "info": {
+    "title": "GraphQL Field Policy Test API",
+    "version": "1.0"
+  },
+  "paths": {},
+  "components": {
+    "schemas": {
+      "Loan": {
+        "type": "object",
+        "properties": {
+          "closingDate": {
+            "type": "string",
+            "format": "date",
+            "readOnly": true,
+            "nullable": true
+          },
+          "closingDateEstimate": {
+            "type": "string",
+            "format": "date",
+            "nullable": true
+          },
+          "computedFields": {
+            "type": "object",
+            "readOnly": true,
+            "additionalProperties": true,
+            "nullable": true
+          },
+          "customFields": {
+            "type": "object",
+            "readOnly": true,
+            "additionalProperties": true,
+            "nullable": true
+          }
+        }
+      },
+      "CollectionItem": {
+        "type": "object",
+        "properties": {
+          "$action": {
+            "writeOnly": true,
+            "nullable": true,
+            "type": "string"
+          },
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          }
+        }
+      },
+      "LenderCreditRequest": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "readOnly": true
+          },
+          "amount": {
+            "type": "number",
+            "readOnly": true
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,6 @@
+<Solution>
+  <Project Path="src/NAF.Vesta.Proxy.API/NAF.Vesta.Proxy.API.csproj" />
+  <Project Path="src/NAF.Vesta.Proxy.Generated/NAF.Vesta.Proxy.Generated.csproj" />
+  <Project Path="src/NAF.Vesta.Proxy.Codegen/NAF.Vesta.Proxy.Codegen.csproj" />
+  <Project Path="tests/NAF.Vesta.Proxy.Codegen.Tests/NAF.Vesta.Proxy.Codegen.Tests.csproj" />
+</Solution>

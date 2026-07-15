@@ -1,0 +1,28 @@
+﻿# Secrets and local configuration
+.env
+.env.*
+!.env.example
+**/appsettings.Development.json
+**/appsettings.Local.json
+**/appsettings.*.local.json
+**/secrets.json
+**/*secrets*.json
+**/Properties/launchSettings.json.user
+
+# Codegen output (large, auto-generated, not hand-edited)
+**/Generated/
+
+# Large reference OpenAPI export (high token cost; use docs intentionally)
+# docs/vesta/*.json
+
+# Build artifacts
+**/bin/
+**/obj/
+**/TestResults/
+**/.vs/
+**/.idea/
+
+# Test / coverage output
+*.coverage
+*.coveragexml
+*.trx
